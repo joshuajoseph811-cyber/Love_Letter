@@ -1,0 +1,214 @@
+/* style.css */
+
+:root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --blue: #58a6ff;
+    --red: #f85149;
+    --green: #238636;
+    --text: #c9d1d9;
+    --daisy-yellow: #f1c40f;
+    --daisy-white: #ffffff;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================
+   ENVELOPE STYLING (The Container)
+   ============================ */
+.envelope-wrapper {
+    position: absolute; /* Sits over the card initially */
+    width: 300px;
+    height: 200px;
+    background: #1f293a; /* Slightly lighter dark for contrast */
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    cursor: pointer;
+    transition: all 0.5s ease;
+    transform-origin: center;
+    z-index: 10; /* Above the card */
+}
+
+/* Base envelope elements */
+.envelope, .front, .back, .top-flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Back of envelope (The V-shape inside) */
+.envelope > .back {
+    background: #1f293a;
+    border-radius: 6px;
+    clip-path: polygon(0% 0%, 50% 60%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Front of envelope (The flap she sees) */
+.envelope > .front {
+    background: #161e2b; /* Darker front */
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 12;
+}
+
+/* The Top Flap (opens) */
+.envelope > .top-flap {
+    background: #161e2b;
+    border-radius: 6px 6px 0 0;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+    transform-origin: top;
+    transition: transform 0.4s ease 0.1s;
+    z-index: 13;
+}
+
+/* Click to Open Text */
+.envelope-text {
+    position: absolute;
+    bottom: 20px;
+    font-size: 0.8em;
+    color: #8b949e;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ============================
+   DAISY SEAL (The Button)
+   ============================ */
+.daisy-seal {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    background: var(--daisy-yellow);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.daisy-seal::after {
+    content: "✿";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: var(--daisy-white);
+    z-index: -1;
+}
+
+/* Daisy animation on hover */
+.envelope-wrapper:hover .daisy-seal {
+    transform: rotate(15deg);
+}
+
+/* ============================
+   OPENING ANIMATION (Triggered by JS)
+   ============================ */
+.envelope-wrapper.open {
+    transform: translateY(200px) scale(0.6);
+    opacity: 0;
+    z-index: 1; /* Moves behind card */
+}
+
+.envelope-wrapper.open .top-flap {
+    transform: rotateX(180deg);
+}
+
+/* ============================
+   THE LETTER CARD (Initially Hidden)
+   ============================ */
+.card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    opacity: 0; /* Hidden initially */
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.6s ease-out 0.4s; /* Waits for envelope to start opening */
+    z-index: 5;
+}
+
+/* When the envelope is open, the card fades in */
+.envelope-wrapper.open + .card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Letter Typography */
+.card h1 { 
+    color: var(--blue); 
+    border-bottom: 1px solid var(--border); 
+    padding-bottom: 20px; 
+    text-align: center;
+    font-size: 1.6em;
+}
+
+.heart { color: var(--red); font-size: 1.2em; }
+
+#typewriter {
+    line-height: 1.8;
+    font-size: 1.05em;
+    text-align: left;
+    margin-top: 20px;
+    white-space: pre-wrap;
+    min-height: 200px;
+}
+
+/* Terminal Section */
+.stats {
+    background: var(--bg);
+    padding: 20px;
+    border-radius: 8px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.85em;
+    margin-top: 30px;
+    border-left: 4px solid var(--green);
+}
+
+.green { color: var(--green); }
+.blue { color: var(--blue); }
+
+/* Blinking Cursor */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--blue);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Mobile optimization */
+@media (max-width: 500px) {
+    .container, .card { padding: 20px; }
+    .envelope-wrapper { width: 250px; height: 160px; }
+    .daisy-seal::after { font-size: 60px; }
+}
